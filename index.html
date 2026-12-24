@@ -15,14 +15,21 @@
   html, body { height: 100%; margin: 0; overflow: hidden; background: #0a0f1e linear-gradient(#0a0f1e, #1b263c) fixed; }
   h1 { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
   canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-  svg { position: relative; display: block; width: 100vw; height: 100vh; height: 100dvh; }
+  /* --u는 그림 좌표 1칸의 크기입니다. 소개 그림(910x830)과 명령어 그림이 항상 한 화면에 들어오게 정합니다. */
+  main { --u: min(100vw / 1730, 100dvh / 830); position: relative; display: flex; justify-content: center; align-items: center; gap: calc(var(--u) * 50); height: 100vh; height: 100dvh; }
+  .art { position: relative; flex: none; width: calc(var(--u) * 910); height: calc(var(--u) * 830); }
+  .art svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .commands { flex: none; width: calc(var(--u) * 740); height: auto; }
+  @media (max-aspect-ratio: 9/8) {
+    main { --u: min(100vw / 910, 100dvh / 1480); flex-direction: column; gap: calc(var(--u) * 10); }
+  }
   .button { fill: transparent; stroke: none; }
   a:hover .button { fill: #99d9ea33; }
   a:active .button { fill: #99d9ea66; }
   a:focus { outline: none; }
   a:focus-visible .button { stroke: #fff; stroke-width: 6; }
   /* 초대하기: 선을 따라 빛이 지나가고, 그때 주변이 살짝 밝아집니다. */
-  .shine { position: fixed; inset: 0; pointer-events: none; }
+  .shine { pointer-events: none; }
   .shine image { animation: glow 4.5s ease-in-out infinite; }
   .shine rect { animation: sweep 4.5s ease-in-out infinite; }
   @keyframes glow { 0%, 60%, 100% { opacity: .15; } 28% { opacity: .5; } }
@@ -34,6 +41,8 @@
 <canvas id="sky" aria-hidden="true"></canvas>
 <canvas id="snow-back" aria-hidden="true"></canvas>
 <h1>시구레</h1>
+<main>
+<div class="art">
 <!-- 좌표는 직접 그린 원본 그림(1090x1090) 기준입니다. drawing.png는 그 선만 남긴 그림입니다. -->
 <svg viewBox="90 100 910 830" role="group" aria-label="시구레 봇 소개, 만든 사람 @_h1ta_">
   <clipPath id="frame"><path d="M576 126L700 121L797 127L803 190L810 245L806 295L794 326L578 300Z"/></clipPath>
@@ -55,6 +64,9 @@
   <image href="glow.webp" x="90" y="290" width="880" height="350"/>
   <g mask="url(#ink)"><rect x="90" y="290" width="360" height="350" fill="url(#beam)"/></g>
 </svg>
+</div>
+<img class="commands" src="commands.png" width="990" height="783" alt="명령어: /밴(ban), /b · /킥(kick), /k · /타임아웃(timeout), /t · /퍼지(purge), /p 등등">
+</main>
 <canvas id="snow-front" aria-hidden="true"></canvas>
 <script type="module" src="sky.js"></script>
 <script type="module" src="snow.js"></script>
