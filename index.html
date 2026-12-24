@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>시구레</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="디스코드 서버 관리 봇">
+<meta name="theme-color" content="#0a0f1e">
+<meta property="og:type" content="website">
+<meta property="og:title" content="시구레">
+<meta property="og:description" content="디스코드 서버 관리 봇">
+<meta property="og:image" content="https://discord-bot.5higure.workers.dev/avatar.webp">
+<link rel="icon" href="avatar.webp" type="image/webp">
+<style>
+  html, body { height: 100%; margin: 0; overflow: hidden; background: #0a0f1e linear-gradient(#0a0f1e, #1b263c) fixed; }
+  h1 { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  svg { position: relative; display: block; width: 100vw; height: 100vh; height: 100dvh; }
+  .button { fill: transparent; stroke: none; }
+  a:hover .button { fill: #99d9ea33; }
+  a:active .button { fill: #99d9ea66; }
+  a:focus { outline: none; }
+  a:focus-visible .button { stroke: #fff; stroke-width: 6; }
+  /* 초대하기: 선을 따라 빛이 지나가고, 그때 주변이 살짝 밝아집니다. */
+  .shine { position: fixed; inset: 0; pointer-events: none; }
+  .shine image { animation: glow 4.5s ease-in-out infinite; }
+  .shine rect { animation: sweep 4.5s ease-in-out infinite; }
+  @keyframes glow { 0%, 60%, 100% { opacity: .15; } 28% { opacity: .5; } }
+  @keyframes sweep { 0% { transform: translateX(-420px); } 50%, 100% { transform: translateX(1000px); } }
+  @media (prefers-reduced-motion: reduce) { .shine * { animation: none; } .shine image { opacity: .4; } }
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<canvas id="snow-back" aria-hidden="true"></canvas>
+<h1>시구레</h1>
+<!-- 좌표는 직접 그린 원본 그림(1090x1090) 기준입니다. drawing.png는 그 선만 남긴 그림입니다. -->
+<svg viewBox="90 100 910 830" role="group" aria-label="시구레 봇 소개, 만든 사람 @_h1ta_">
+  <clipPath id="frame"><path d="M576 126L700 121L797 127L803 190L810 245L806 295L794 326L578 300Z"/></clipPath>
+  <image href="avatar.webp" x="574" y="110" width="238" height="238" clip-path="url(#frame)" role="img" aria-label="시구레 프로필 사진"/>
+  <a href="https://discord.com/oauth2/authorize?client_id=1574788284570148874" aria-label="초대하기">
+    <path class="button" d="M270 362L500 365C600 365 760 380 850 409Q862 415 862 430C860 460 830 520 750 531L500 528C400 520 300 495 241 443L239 405Q240 380 250 367Z"/>
+  </a>
+  <image href="drawing.png" width="1090" height="1090" pointer-events="none" aria-hidden="true"/>
+</svg>
+<svg class="shine" viewBox="90 100 910 830" aria-hidden="true">
+  <defs>
+    <linearGradient id="beam" gradientTransform="rotate(14)">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#fff"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="ink" mask-type="alpha" style="mask-type: alpha"><image href="shine.png" x="90" y="290" width="880" height="350" style="animation: none; opacity: 1"/></mask>
+  </defs>
+  <image href="glow.webp" x="90" y="290" width="880" height="350"/>
+  <g mask="url(#ink)"><rect x="90" y="290" width="360" height="350" fill="url(#beam)"/></g>
+</svg>
+<canvas id="snow-front" aria-hidden="true"></canvas>
+<script type="module" src="sky.js"></script>
+<script type="module" src="snow.js"></script>
+</body>
+</html>
